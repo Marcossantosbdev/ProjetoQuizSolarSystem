@@ -1,12 +1,21 @@
+<!--
+    Document   : MenuQuiz (Menu central de navegação e gerenciamento do quiz)
+    Projeto    : ProjPesqQuiz (Tomcat 8.5)
+    Função     : Página HTML estática que centraliza o acesso às principais funcionalidades
+                 do sistema (responder quiz, CRUD de participações e relatórios).
+-->
 <!DOCTYPE html>
 <html lang="pt-BR">
     <head>
         <title>Menu do Quiz</title>
+        <!-- Codificação de caracteres e responsividade para dispositivos móveis -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Folha de estilos compartilhada do projeto -->
         <link rel="stylesheet" href="css/estilo.css">
     </head>
     <body>
+        <!-- Cabeçalho fixo/superior com identidade do projeto e links principais -->
         <header class="topo">
             <a class="logo" href="index.html">🪐 Sistema Solar</a>
             <nav>
@@ -16,14 +25,26 @@
             </nav>
         </header>
 
+        <!-- Área principal da página com cartão central (.caixa) -->
         <div class="pagina">
             <div class="caixa">
                 <h1>Quiz Sistema Solar – Gerenciamento</h1>
+
+                <!-- Lista de botões de navegação para os módulos do sistema -->
                 <div class="menu-lista">
+                    <!-- Leva ao formulário principal de perguntas do quiz -->
                     <a class="btn" href="Quiz.jsp">Responder o Quiz (Cadastrar)</a>
+
+                    <!-- Leva à tela de listagem com ações de editar e excluir -->
                     <a class="btn btn-azul" href="Listar.jsp">Listar / Editar / Excluir participações</a>
+
+                    <!-- Leva ao relatório detalhado por usuário/participante e suas respostas -->
                     <a class="btn btn-verde" href="RelatorioUsuarios.jsp">Relatório 1 – Usuários e respostas</a>
+
+                    <!-- Leva ao relatório consolidado com resumo e percentuais -->
                     <a class="btn btn-verde" href="RelatorioResumo.jsp">Relatório 2 – Resumo e percentuais</a>
+
+                    <!-- Retorna para a página inicial do sistema -->
                     <a class="btn btn-claro" href="index.html">Voltar à Página Inicial</a>
                 </div>
             </div>

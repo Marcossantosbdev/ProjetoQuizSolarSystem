@@ -1,12 +1,19 @@
 package model;
 
 /**
- * Bean que representa uma participação no quiz: quem respondeu (nome)
- * e a alternativa (1 a 4) escolhida em cada uma das 8 questões.
+ * Classe JavaBean (modelo de domínio) que representa uma participação no quiz.
+ * Armazena o identificador do registro no banco (id), o nome do participante (nome)
+ * e a alternativa escolhida (1 a 4) em cada uma das 8 questões (r1 a r8).
  */
 public class QuizBean {
+
+    // Identificador único da participação no banco de dados (chave primária)
     private int id;
+
+    // Nome do participante que respondeu ao quiz
     private String nome;
+
+    // Respostas individuais das 8 questões (valores de 1 a 4)
     private int r1;
     private int r2;
     private int r3;
@@ -15,6 +22,8 @@ public class QuizBean {
     private int r6;
     private int r7;
     private int r8;
+
+    // --- Getters e Setters padrão do JavaBean ---
 
     public int getId() {
         return id;
@@ -96,12 +105,25 @@ public class QuizBean {
         this.r8 = r8;
     }
 
-    /** Retorna as 8 respostas em um vetor (posição 0 = questão 1). */
+    // --- Métodos auxiliares para manipulação das respostas ---
+
+    /**
+     * Retorna as 8 respostas em um vetor de inteiros.
+     * Atenção ao índice: posição 0 corresponde à questão 1, posição 1 à questão 2, e assim por diante.
+     *
+     * @return vetor int[8] com os valores de r1 a r8
+     */
     public int[] getRespostas() {
         return new int[]{r1, r2, r3, r4, r5, r6, r7, r8};
     }
 
-    /** Define a resposta de uma questão (questao de 1 a 8). */
+    /**
+     * Define o valor da resposta para uma questão específica (numerada de 1 a 8).
+     *
+     * @param questao número da questão (de 1 a 8)
+     * @param valor alternativa escolhida (1 a 4)
+     * @throws IllegalArgumentException se o número da questão for menor que 1 ou maior que 8
+     */
     public void setResposta(int questao, int valor) {
         switch (questao) {
             case 1: r1 = valor; break;

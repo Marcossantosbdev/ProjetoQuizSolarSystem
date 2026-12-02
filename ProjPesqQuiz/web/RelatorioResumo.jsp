@@ -1,33 +1,26 @@
 <%-- 
-    Document   : RelatorioResumo (relatório 2: total de entrevistados e percentuais)
-    Projeto    : ProjPesqQuiz
+    Document   : Quiz (formulário de cadastro das respostas)
+    Projeto    : ProjPesqQuiz (Tomcat 8.5)
+    Função     : Renderiza dinamicamente o formulário com o campo de nome e todas as
+                 questões e alternativas definidas em QuizConteudo, enviando via POST
+                 para Cadastro.jsp.
 --%>
 
+<%-- Diretivas de página: codificação UTF-8 e importação do conteúdo do quiz e utilitário HTML --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="DAO.RelatorioDAO"%>
-<%@page import="model.ResumoRelatorio"%>
 <%@page import="model.QuizConteudo"%>
 <%@page import="util.Html"%>
-<%@page import="util.Formato"%>
-<%
-    ResumoRelatorio resumo = null;
-    String erro = null;
-    try {
-        RelatorioDAO dao = new RelatorioDAO();
-        resumo = dao.Gerar();
-    } catch (Exception e) {
-        erro = "Erro: " + e.getMessage();
-    }
-%>
 <!DOCTYPE html>
 <html lang="pt-BR">
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Relatório 2 – Resumo</title>
+        <title>Quiz – Sistema Solar</title>
+        <%-- Folha de estilos compartilhada do projeto --%>
         <link rel="stylesheet" href="css/estilo.css">
     </head>
     <body>
+        <%-- Cabeçalho superior e links de navegação entre início, quiz e gerenciamento --%>
         <header class="topo">
             <a class="logo" href="index.html">🪐 Sistema Solar</a>
             <nav>
@@ -36,54 +29,48 @@
                 <a href="MenuQuiz.html">Gerenciar</a>
             </nav>
         </header>
+
         <div class="pagina">
             <div class="caixa">
-                <h1>Relatório 2 – Resumo das respostas</h1>
-                <%
-                    if (erro != null) {
-                %>
-                <div class="msg msg-erro"><%= Html.escapar(erro) %></div>
-                <%
-                    } else {
-                %>
-                <p class="totais">Total de entrevistados: <strong><%= resumo.getTotalParticipantes() %></strong></p>
-                <%
-                        if (resumo.getTotalParticipantes() == 0) {
-                %>
-                <div class="msg msg-erro">Ainda não há participações para calcular os percentuais.</div>
-                <%
-                        }
+                <h1>Quiz – Sistema Solar</h1>
+                <p style="text-align:center">Informe seu nome e escolha uma alternativa (1 a 4) em cada questão.</p>
+
+                <%-- Formulário POST direcionado a Cadastro.jsp para validação e gravação --%>
+                <form method="POST" action="Cadastro.jsp">
+                    <%-- Campo obrigatório para o nome do participante (máximo de 100 caracteres) --%>
+                    <label class="campo" for="nome">Seu nome:</label>
+                    <input type="text" id="nome" name="nome" maxlength="100" required>
+
+                    <%
+                        // Laço externo: gera um agrupamento (<fieldset>) para cada questão (1 até TOTAL_QUESTOES)
                         for (int q = 1; q <= QuizConteudo.TOTAL_QUESTOES; q++) {
-                %>
-                <div class="resumo-questao">
-                    <h3><%= q %>. <%= Html.escapar(QuizConteudo.getEnunciado(q)) %></h3>
-                    <%
+                    %>
+                    <fieldset class="questao">
+                        <%-- Enunciado da questão q obtido de QuizConteudo e escapado com Html.escapar --%>
+                        <legend><%= q %>. <%= Html.escapar(QuizConteudo.getEnunciado(q)) %></legend>
+                        <%
+                            // Laço interno: gera os botões de rádio (1 até TOTAL_ALTERNATIVAS) para a questão q
                             for (int a = 1; a <= QuizConteudo.TOTAL_ALTERNATIVAS; a++) {
-                                double pct = resumo.getPercentual(q, a);
-                                boolean correta = (a == QuizConteudo.getGabarito(q));
-                    %>
-                    <div class="linha-barra">
-                        <span><%= a %>) <%= Html.escapar(QuizConteudo.getAlternativa(q, a)) %><%= correta ? " ✔" : "" %></span>
-                        <div class="barra-fundo">
-                            <div class="barra-valor <%= correta ? "correta" : "" %>" style="width:<%= Formato.larguraCss(pct) %>%"></div>
-                        </div>
-                        <small><%= resumo.getContagem(q, a) %> resp. – <%= Formato.percentual(pct) %></small>
-                    </div>
-                    <%
+                        %>
+                        <label class="opcao">
+                            <%-- O atributo name="r1", "r2"... agrupa as alternativas da questão q --%>
+                            <input type="radio" name="r<%= q %>" value="<%= a %>" required>
+                            <%= a %>) <%= Html.escapar(QuizConteudo.getAlternativa(q, a)) %>
+                        </label>
+                        <%
                             }
-                    %>
-                </div>
-                <%
+                        %>
+                    </fieldset>
+                    <%
                         }
-                %>
-                <p style="text-align:center"><span class="certo">✔ = alternativa correta</span></p>
-                <%
-                    }
-                %>
-                <div class="acoes">
-                    <a class="btn btn-verde" href="RelatorioUsuarios.jsp">Ir para o Relatório 1 (Usuários)</a>
-                    <a class="btn btn-claro" href="MenuQuiz.html">Voltar ao Menu</a>
-                </div>
+                    %>
+
+                    <%-- Botões de envio do formulário e retorno para a página inicial --%>
+                    <div class="acoes">
+                        <input class="btn" type="submit" value="ENVIAR RESPOSTAS">
+                        <a class="btn btn-claro" href="index.html">Voltar à Página Inicial</a>
+                    </div>
+                </form>
             </div>
         </div>
     </body>
